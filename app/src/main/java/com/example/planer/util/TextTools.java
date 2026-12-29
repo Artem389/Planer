@@ -52,7 +52,7 @@ public final class TextTools {
     private static final String IN_PROGRESS_PREFIX = "🟡 В работе · ";
     private static final String DONE_PREFIX = "✅ Выполнен · ";
     private static final String CANCELED_PREFIX = "🔴 Отменён · ";
-    private static final String SEPARATOR = "────────────";
+    public static final String SEPARATOR = "────────────";
 
     private TextTools() {
     }
@@ -97,6 +97,7 @@ public final class TextTools {
             public void onDestroyActionMode(ActionMode mode) {
             }
         });
+        CollapsibleText.attach(input);
         input.setCustomInsertionActionModeCallback(new ActionMode.Callback() {
             @Override
             public boolean onCreateActionMode(ActionMode mode, Menu menu) {

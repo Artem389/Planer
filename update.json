@@ -1,9 +1,9 @@
 {
-  "versionCode": 2,
-  "versionName": "1.1",
-  "tag": "v1.1",
-  "apkUrl": "https://github.com/Artem389/Planer/releases/download/v1.1/Planer-release.apk",
-  "releaseUrl": "https://github.com/Artem389/Planer/releases/tag/v1.1",
-  "sha256": "ac79e94a9f89e487532d3605ef0b3d5969bfe577eabe6f1b08af532362b16efd",
-  "notes": "Блок картинки, статусы и порядок идей, несколько шаблонов расписания, поиск, меню оформления текста, двойное нажатие на страницах. Добавлена проверка обновлений при запуске."
+  "versionCode": 3,
+  "versionName": "1.2",
+  "tag": "v1.2",
+  "apkUrl": "https://github.com/Artem389/Planer/releases/download/v1.2/Planer-release.apk",
+  "releaseUrl": "https://github.com/Artem389/Planer/releases/tag/v1.2",
+  "sha256": "0154c01faf74ba51499828585cfa52de3fe084631fdbec093d8d26e8e5d1ee2c",
+  "notes": "Разделитель текста теперь сворачивает участок до следующего разделителя. Нажмите на строку с разделителем, чтобы скрыть или открыть текст под ним."
 }
