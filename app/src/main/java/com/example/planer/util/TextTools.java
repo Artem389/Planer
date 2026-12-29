@@ -58,6 +58,10 @@ public final class TextTools {
     }
 
     public static void attach(EditText input, Runnable onChanged) {
+        attach(input, onChanged, null);
+    }
+
+    public static void attach(EditText input, Runnable onChanged, String[] stateKeyRef) {
         input.setOnContextClickListener(v -> {
             showMenu(input, onChanged);
             return true;
@@ -97,7 +101,7 @@ public final class TextTools {
             public void onDestroyActionMode(ActionMode mode) {
             }
         });
-        CollapsibleText.attach(input);
+        CollapsibleText.attach(input, stateKeyRef);
         input.setCustomInsertionActionModeCallback(new ActionMode.Callback() {
             @Override
             public boolean onCreateActionMode(ActionMode mode, Menu menu) {

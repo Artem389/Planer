@@ -28,6 +28,7 @@ import com.example.planer.data.Category;
 import com.example.planer.data.Idea;
 import com.example.planer.data.PlannerRepository;
 import com.example.planer.ui.SecureActivity;
+import com.example.planer.util.CollapsibleText;
 import com.example.planer.util.RichText;
 import com.example.planer.util.TextTools;
 import com.google.android.material.appbar.MaterialToolbar;
@@ -55,6 +56,7 @@ public class IdeaEditActivity extends SecureActivity {
     private long selectedCategoryId;
     private final List<Category> categories = new ArrayList<>();
     private List<IdeaItem> checklist = new ArrayList<>();
+    private final String[] bodyCollapseKey = {null};
 
     private MaterialToolbar toolbar;
     private TextView titleView;
@@ -106,7 +108,7 @@ public class IdeaEditActivity extends SecureActivity {
             if (!loaded || editingIdea == null) return;
             editingIdea.body = RichText.toStored(bodyInput.getText());
             scheduleSave();
-        });
+        }, bodyCollapseKey);
 
         findViewById(R.id.ideaParamsButton).setOnClickListener(v -> showParamsDialog());
         findViewById(R.id.ideaAddItemButton).setOnClickListener(v -> {
@@ -149,6 +151,8 @@ public class IdeaEditActivity extends SecureActivity {
         editingIdea = copyIdea(source);
         ideaId = source.id;
         selectedCategoryId = source.categoryId == null ? 0 : source.categoryId;
+        bodyCollapseKey[0] = "idea:" + source.id + ":body";
+        CollapsibleText.setKey(bodyInput, bodyCollapseKey[0], false);
         bodyInput.setText(RichText.fromStored(editingIdea.body));
         checklist = IdeaChecklist.fromJson(editingIdea.checklistJson);
         updateHeader();
@@ -213,6 +217,8 @@ public class IdeaEditActivity extends SecureActivity {
                 editingIdea.title = idea.title;
                 updateHeader();
                 setDeleteVisible(true);
+                bodyCollapseKey[0] = "idea:" + id + ":body";
+                CollapsibleText.setKey(bodyInput, bodyCollapseKey[0], true);
             }
             if (pendingSave) {
                 pendingSave = false;

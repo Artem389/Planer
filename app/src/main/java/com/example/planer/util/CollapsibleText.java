@@ -1,5 +1,7 @@
 package com.example.planer.util;
 
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.text.Editable;
@@ -17,23 +19,39 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
+import java.util.WeakHashMap;
 
 /**
  * Разделитель "────────────" становится сворачиваемой секцией: текст до следующего
  * разделителя скрывается, сам разделитель получает стрелку. Свернутое состояние
- * не хранится в тексте и не попадает в rich-разметку.
+ * не хранится в тексте и не попадает в rich-разметку, но запоминается для поля
+ * в SharedPreferences.
  */
 public final class CollapsibleText {
     private static final String ARROW_RIGHT = "▸ ";
     private static final String ARROW_DOWN = "▾ ";
+    private static final String PREFS_NAME = "planer_collapsed";
+    private static final String PREF_PREFIX = "state:";
+    private static final WeakHashMap<EditText, State> STATES = new WeakHashMap<>();
 
     private CollapsibleText() {
     }
 
     public static void attach(EditText input) {
-        final Set<Integer> collapsed = new HashSet<>();
-        final int[] lastCount = {-1};
+        attach(input, null);
+    }
+
+    /**
+     * @param stateKeyRef если не null, нулевой элемент задаёт стабильный ключ поля;
+     *                    null вместо ключа отключает сохранение для этого поля.
+     *                    Если передать null вместо массива, ключ строится по тексту.
+     */
+    public static void attach(EditText input, String[] stateKeyRef) {
+        State state = new State();
+        state.keyRef = stateKeyRef;
+        STATES.put(input, state);
         final float[] downX = {0f};
         final float[] downY = {0f};
         final boolean[] separatorTap = {false};
@@ -51,12 +69,8 @@ public final class CollapsibleText {
 
             @Override
             public void afterTextChanged(Editable s) {
-                int count = separators(s).size();
-                if (count != lastCount[0]) {
-                    collapsed.clear();
-                    lastCount[0] = count;
-                }
-                render(input, collapsed);
+                syncState(input, state, s);
+                render(input, state);
             }
         });
 
@@ -81,7 +95,7 @@ public final class CollapsibleText {
                     return true;
                 case MotionEvent.ACTION_UP:
                     if (!separatorTap[0]) return false;
-                    if (!cancelled[0]) toggle(input, collapsed, event.getX(), event.getY());
+                    if (!cancelled[0]) toggle(input, state, event.getX(), event.getY());
                     separatorTap[0] = false;
                     return true;
                 case MotionEvent.ACTION_CANCEL:
@@ -93,10 +107,97 @@ public final class CollapsibleText {
             }
         });
 
-        render(input, collapsed);
+        List<LinePart> parts = separators(input.getText());
+        String key = resolveKey(input, state);
+        state.lastKey = key;
+        if (!parts.isEmpty()) {
+            loadState(input, state, key);
+            state.loaded = true;
+            state.lastCount = parts.size();
+        }
+        render(input, state);
     }
 
-    private static void toggle(EditText input, Set<Integer> collapsed, float x, float y) {
+    /**
+     * Меняет ключ сохранения поля. Для существующей записи ключ задаётся до загрузки
+     * текста. Для только что созданной записи текущее состояние сохраняется сразу.
+     */
+    public static void setKey(EditText input, String key, boolean saveCurrent) {
+        State state = STATES.get(input);
+        if (state == null) return;
+        if (state.keyRef == null) state.keyRef = new String[]{key};
+        else state.keyRef[0] = key;
+        state.lastKey = key;
+        if (saveCurrent) saveState(input, state);
+    }
+
+    private static void syncState(EditText input, State state, CharSequence text) {
+        int count = separators(text).size();
+        String key = resolveKey(input, state);
+        if (!state.loaded) {
+            state.lastKey = key;
+            state.lastCount = count;
+            if (count > 0) {
+                loadState(input, state, key);
+                state.loaded = true;
+            }
+            return;
+        }
+        if (!Objects.equals(state.lastKey, key)) {
+            state.collapsed.clear();
+            state.lastKey = key;
+            state.lastCount = count;
+            if (count > 0) loadState(input, state, key);
+            return;
+        }
+        if (count != state.lastCount) {
+            state.collapsed.clear();
+            state.lastCount = count;
+            saveState(input, state);
+        }
+    }
+
+    private static String resolveKey(EditText input, State state) {
+        if (state.keyRef != null) return state.keyRef[0];
+        CharSequence text = input.getText();
+        String hint = input.getHint() == null ? "" : input.getHint().toString();
+        String seed = input.getContext().getClass().getName() + "|" + input.getId()
+                + "|" + hint + "|" + (text == null ? "" : text);
+        return "text:" + Integer.toHexString(seed.hashCode()) + ":" + seed.length();
+    }
+
+    private static void loadState(EditText input, State state, String key) {
+        state.collapsed.clear();
+        if (key == null) return;
+        SharedPreferences preferences = input.getContext().getApplicationContext()
+                .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        Set<String> saved = preferences.getStringSet(PREF_PREFIX + key, null);
+        if (saved == null) return;
+        for (String value : saved) {
+            try {
+                state.collapsed.add(Integer.parseInt(value));
+            } catch (NumberFormatException ignored) {
+            }
+        }
+    }
+
+    private static void saveState(EditText input, State state) {
+        if (state.lastKey == null) return;
+        SharedPreferences preferences = input.getContext().getApplicationContext()
+                .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        String prefKey = PREF_PREFIX + state.lastKey;
+        if (state.collapsed.isEmpty()) {
+            preferences.edit().remove(prefKey).commit();
+            return;
+        }
+        Set<String> values = new HashSet<>();
+        for (Integer index : state.collapsed) {
+            values.add(String.valueOf(index));
+        }
+        preferences.edit().putStringSet(prefKey, values).commit();
+    }
+
+    private static void toggle(EditText input, State state, float x, float y) {
         Editable editable = input.getText();
         if (editable == null) return;
         int line = separatorLineAt(input, x, y);
@@ -110,10 +211,11 @@ public final class CollapsibleText {
             }
         }
         if (index < 0) return;
-        if (!collapsed.remove(index)) collapsed.add(index);
+        if (!state.collapsed.remove(index)) state.collapsed.add(index);
         int cursor = Math.min(parts.get(index).end, editable.length());
         input.setSelection(cursor);
-        render(input, collapsed);
+        render(input, state);
+        saveState(input, state);
         Editable updated = input.getText();
         if (updated != null) {
             input.setText(updated, TextView.BufferType.EDITABLE);
@@ -137,7 +239,7 @@ public final class CollapsibleText {
         return TextTools.SEPARATOR.equals(text) ? start : -1;
     }
 
-    private static void render(EditText input, Set<Integer> collapsed) {
+    private static void render(EditText input, State state) {
         Editable editable = input.getText();
         if (editable == null) return;
         removeOwnSpans(editable);
@@ -145,11 +247,11 @@ public final class CollapsibleText {
         int arrowMargin = Math.max(1, Math.round(input.getTextSize() * 0.8f));
         for (int i = 0; i < parts.size(); i++) {
             LinePart part = parts.get(i);
-            boolean isCollapsed = collapsed.contains(i);
+            boolean isCollapsed = state.collapsed.contains(i);
             editable.setSpan(new SeparatorArrowSpan(isCollapsed, arrowMargin),
                     part.start, part.end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
-        for (Integer index : collapsed) {
+        for (Integer index : state.collapsed) {
             if (index == null || index < 0 || index >= parts.size()) continue;
             LinePart part = parts.get(index);
             int start = part.nextStart;
@@ -201,6 +303,14 @@ public final class CollapsibleText {
         int nextStart;
     }
 
+    private static final class State {
+        final Set<Integer> collapsed = new HashSet<>();
+        String[] keyRef;
+        int lastCount = -1;
+        boolean loaded;
+        String lastKey;
+    }
+
     private static final class SeparatorArrowSpan implements LeadingMarginSpan {
         private final boolean collapsed;
         private final int marginPx;
@@ -236,5 +346,4 @@ public final class CollapsibleText {
             paint.setTextSize(0f);
         }
     }
-
 }

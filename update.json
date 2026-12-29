@@ -1,9 +1,9 @@
 {
-  "versionCode": 3,
-  "versionName": "1.2",
-  "tag": "v1.2",
-  "apkUrl": "https://github.com/Artem389/Planer/releases/download/v1.2/Planer-release.apk",
-  "releaseUrl": "https://github.com/Artem389/Planer/releases/tag/v1.2",
-  "sha256": "0154c01faf74ba51499828585cfa52de3fe084631fdbec093d8d26e8e5d1ee2c",
-  "notes": "Разделитель текста теперь сворачивает участок до следующего разделителя. Нажмите на строку с разделителем, чтобы скрыть или открыть текст под ним."
+  "versionCode": 4,
+  "versionName": "1.3",
+  "tag": "v1.3",
+  "apkUrl": "https://github.com/Artem389/Planer/releases/download/v1.3/Planer-release.apk",
+  "releaseUrl": "https://github.com/Artem389/Planer/releases/tag/v1.3",
+  "sha256": "4714b76e4ebd31b0349d3d51cf18facfe10cf2b1aa680b9e7d9b1c210ec04ae4",
+  "notes": "Разделитель теперь запоминает, свёрнут ли текст под ним: состояние сохраняется после перезапуска приложения. Отмена сворачивания убирает запись."
 }

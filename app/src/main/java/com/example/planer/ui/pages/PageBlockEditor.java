@@ -61,11 +61,18 @@ public class PageBlockEditor {
     private final Listener listener;
     private final CellOpener cellOpener;
     private final LayoutInflater inflater;
+    private final String statePrefix;
     private boolean structuralEditing;
     private ImagePicker imagePicker;
 
     public PageBlockEditor(Context context, LinearLayout container, List<PageBlock> blocks,
                            Listener listener, CellOpener cellOpener, boolean structuralEditing) {
+        this(context, container, blocks, listener, cellOpener, structuralEditing, null);
+    }
+
+    public PageBlockEditor(Context context, LinearLayout container, List<PageBlock> blocks,
+                           Listener listener, CellOpener cellOpener, boolean structuralEditing,
+                           String statePrefix) {
         this.context = context;
         this.container = container;
         this.blocks = blocks;
@@ -73,6 +80,7 @@ public class PageBlockEditor {
         this.cellOpener = cellOpener;
         this.inflater = LayoutInflater.from(context);
         this.structuralEditing = structuralEditing;
+        this.statePrefix = statePrefix;
         render();
     }
 
@@ -208,8 +216,15 @@ public class PageBlockEditor {
         TextTools.attach(input, () -> {
             block.text = RichText.toStored(input.getText());
             notifyChanged();
-        });
+        }, blockStateKey(block, "text"));
         body.addView(input);
+    }
+
+    private String[] blockStateKey(PageBlock block, String suffix) {
+        if (statePrefix == null) return null;
+        String content = block.text == null ? "" : block.text;
+        return new String[]{statePrefix + ":" + suffix + ":" + blocks.indexOf(block)
+                + ":" + block.type + ":" + content.hashCode()};
     }
 
     private void buildImage(PageBlock block, LinearLayout body) {
@@ -261,7 +276,7 @@ public class PageBlockEditor {
         TextTools.attach(caption, () -> {
             block.text = RichText.toStored(caption.getText());
             notifyChanged();
-        });
+        }, blockStateKey(block, "caption"));
         body.addView(caption);
     }
 

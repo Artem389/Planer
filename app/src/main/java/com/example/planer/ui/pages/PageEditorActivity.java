@@ -101,7 +101,8 @@ public class PageEditorActivity extends SecureActivity {
             applyHeader();
             List<PageBlock> blocks = PageContent.fromJson(page.contentJson);
             editor = new PageBlockEditor(this, blocksContainer, blocks,
-                    this::scheduleSave, this::openCell, structuralEditing);
+                    this::scheduleSave, this::openCell, structuralEditing,
+                    "page:" + pageId);
             editor.setImagePicker(callback -> {
                 pendingImageCallback = callback;
                 imagePicker.launch("image/*");
@@ -157,8 +158,10 @@ public class PageEditorActivity extends SecureActivity {
         EditText purposeInput = view.findViewById(R.id.pageParamsPurpose);
         titleInput.setText(RichText.fromStored(page.title));
         purposeInput.setText(RichText.fromStored(page.purpose));
-        TextTools.attach(titleInput, null);
-        TextTools.attach(purposeInput, null);
+        TextTools.attach(titleInput, null,
+                new String[]{"page:" + pageId + ":title"});
+        TextTools.attach(purposeInput, null,
+                new String[]{"page:" + pageId + ":purpose"});
 
         AlertDialog dialog = new SecureMaterialAlertDialogBuilder(this)
                 .setTitle("Параметры страницы")
