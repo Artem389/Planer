@@ -120,3 +120,9 @@ Release подписывается ключом из `keystore.properties` (`key
 ## Где смотреть проверку
 
 Скриншоты финальной сборки лежат в `artifacts/final`, история проверок — в `artifacts/screenshots`. Сборка и сценарии проверялись на AVD `PlanerTest`, Android 16 (API 36). Отдельно проверены перезагрузка эмулятора и восстановление постоянной плашки без запуска приложения. Готовые APK лежат в `artifacts/Planer-debug.apk` и `artifacts/Planer-release.apk`.
+
+## Лицензия
+
+Исходный код приложения распространяется по лицензии MIT. Полный текст — в [LICENSE](LICENSE). Можно использовать, изменять, распространять и делать форки, в том числе коммерчески, при сохранении уведомления об авторстве.
+
+Шрифты Lora и Manrope не входят в MIT-лицензию и распространяются по SIL Open Font License 1.1; тексты лежат в каталоге `licenses`. У AndroidX, Material Components, SQLCipher и WorkManager свои лицензии.
