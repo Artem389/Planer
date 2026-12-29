@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Планер</string>
+    <string name="tab_tasks">Дела</string>
+    <string name="tab_schedule">Расписание</string>
+    <string name="tab_ideas">Идеи</string>
+    <string name="tab_pages">Страницы</string>
+    <string name="upcoming_label">Ближайшая задача</string>
+    <string name="upcoming_empty">Нет задач с датой</string>
+    <string name="channel_reminders">Напоминания о делах</string>
+    <string name="channel_reminders_desc">Уведомления о задачах с датой и временем</string>
+    <string name="channel_pinned">Ближайшая задача</string>
+    <string name="channel_pinned_desc">Постоянная плашка со следующей задачей и числом просроченных</string>
+</resources>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="0dp"
+    android:layout_height="58dp"
+    android:layout_margin="2dp"
+    android:layout_weight="1"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
+    app:cardElevation="0dp"
+    app:strokeWidth="0dp"
+    app:cardCornerRadius="12dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingHorizontal="2dp">
+
+        <TextView
+            android:id="@+id/weekdayName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Planer.Section"
+            android:textSize="10sp" />
+
+        <TextView
+            android:id="@+id/weekdayDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:fontFamily="@font/lora_semibold"
+            android:includeFontPadding="false"
+            android:textColor="@color/onSurface"
+            android:textSize="17sp" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="6dp"
+            android:layout_marginTop="3dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <View
+                android:id="@+id/weekdayTodayDot"
+                android:layout_width="4dp"
+                android:layout_height="4dp"
+                android:background="@drawable/bg_dot_accent"
+                android:visibility="gone" />
+
+            <View
+                android:id="@+id/weekdayTaskDot"
+                android:layout_width="4dp"
+                android:layout_height="4dp"
+                android:layout_marginStart="3dp"
+                android:background="@drawable/bg_dot_primary"
+                android:visibility="gone" />
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

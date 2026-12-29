@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/nav_tasks" android:icon="@drawable/ic_tasks" android:title="@string/tab_tasks" />
+    <item android:id="@+id/nav_schedule" android:icon="@drawable/ic_schedule" android:title="@string/tab_schedule" />
+    <item android:id="@+id/nav_ideas" android:icon="@drawable/ic_ideas" android:title="@string/tab_ideas" />
+    <item android:id="@+id/nav_pages" android:icon="@drawable/ic_pages" android:title="@string/tab_pages" />
+</menu>

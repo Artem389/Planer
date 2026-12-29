@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.Planer.CardSmall"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/space_1">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/space_2"
+        android:paddingTop="0dp"
+        android:paddingEnd="0dp"
+        android:paddingBottom="@dimen/space_2">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/blockTypeLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textAppearance="@style/TextAppearance.Planer.Section"
+                android:textSize="10sp" />
+
+            <ImageButton
+                android:id="@+id/blockMoveUp"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Переместить блок выше"
+                android:padding="7dp"
+                android:src="@drawable/ic_arrow_up"
+                android:tint="@color/onSurfaceVariant" />
+
+            <ImageButton
+                android:id="@+id/blockMoveDown"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Переместить блок ниже"
+                android:padding="7dp"
+                android:src="@drawable/ic_arrow_down"
+                android:tint="@color/onSurfaceVariant" />
+
+            <ImageButton
+                android:id="@+id/blockDelete"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Удалить блок"
+                android:padding="7dp"
+                android:src="@drawable/ic_delete"
+                android:tint="@color/onSurfaceVariant" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/blockBody"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

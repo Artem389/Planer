@@ -1,0 +1,13 @@
+.gradle/
+.idea/
+.tools/
+.font-work/
+build/
+app/build/
+local.properties
+*.iml
+captures/
+artifacts/ui.xml
+artifacts/*.apk
+keystore.properties
+keystore/
